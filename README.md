@@ -1,7 +1,7 @@
 <p align="center">
 <a href="https://tokscale.ai/u/rdyplayerB"><picture>
-<source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg?v=tokscale-footer">
-<img src="assets/hero.svg?v=tokscale-footer" width="100%" alt="Pretty fly for an AI guy. Zero-to-one builder. Contribution graph and Tokscale AI coding usage.">
+<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rdyplayerB/rdyplayerB/main/assets/hero-light.svg?v=tokscale-footer">
+<img src="https://raw.githubusercontent.com/rdyplayerB/rdyplayerB/main/assets/hero.svg?v=tokscale-footer" width="100%" alt="Pretty fly for an AI guy. Zero-to-one builder. Contribution graph and Tokscale AI coding usage.">
 </picture></a>
 </p>
 
