@@ -114,7 +114,18 @@ def render(P, OUT):
              '<linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="180" y2="90" spreadMethod="reflect">'
              '<stop offset="0" stop-color="#9a6508"/><stop offset=".35" stop-color="#e3a91c"/><stop offset=".55" stop-color="#ffe17a"/>'
              '<stop offset=".7" stop-color="#e8b02a"/><stop offset="1" stop-color="#a86f0a"/></linearGradient></defs>' % (W, H))
-    o.append('<g clip-path="url(#clip)">')
+    # Fade the canvas into GitHub's page color below the last line of text.
+    o.append(
+        f'<defs><linearGradient id="bioFade" gradientUnits="userSpaceOnUse"'
+        f' x1="0" y1="{H - 30}" x2="0" y2="{H}">'
+        '<stop offset="0" stop-color="white"/>'
+        '<stop offset="1" stop-color="white" stop-opacity="0"/>'
+        '</linearGradient><mask id="bioBlend" maskUnits="userSpaceOnUse"'
+        f' x="0" y="0" width="{W}" height="{H}">'
+        f'<rect width="{W}" height="{H}" fill="url(#bioFade)"/>'
+        '</mask></defs>'
+    )
+    o.append('<g clip-path="url(#clip)" mask="url(#bioBlend)">')
     o.append(f'<rect width="{W}" height="{H}" fill="{P["bg"]}"/>')
     if P.get('light'):   # glow image defined once; each wave group shows its own slice so the halo ripples with the glyphs
         o.append(f'<defs><image id="gl-original" href="data:image/png;base64,{GLOW}" width="{W}" height="{ORIGINAL_ROWS * CH}" preserveAspectRatio="none"/><g id="gl"><use href="#gl-original"/><use href="#gl-original" transform="translate(0 {2 * ORIGINAL_ROWS * CH}) scale(1 -1)"/></g></defs>')
