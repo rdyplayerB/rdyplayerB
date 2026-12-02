@@ -13,5 +13,6 @@ Artist behind <a href="https://opensea.io/collection/qft-quantum-echoes">Quantum
 </p>
 
 <p align="center">
-  <a href="https://tokscale.ai/u/rdyplayerB"><img src="assets/tokscale.svg" width="100%" alt="Tokscale AI coding usage: all-time tokens and global rank by tokens"></a>
+  <a href="https://tokscale.ai/u/rdyplayerB"><img src="assets/tokscale.svg" width="338" alt="Tokscale AI coding usage: all-time tokens and global rank by tokens"></a><br>
+  <a href="https://tokscale.ai/u/rdyplayerB">View my Tokscale profile</a>
 </p>
