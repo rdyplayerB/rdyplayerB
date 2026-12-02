@@ -1,30 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="172" viewBox="0 0 840 172" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="338" height="50" viewBox="0 0 338 50" role="img" aria-labelledby="title">
   <title id="title">Tokscale AI coding usage</title>
-  <desc id="desc">All-time AI coding tokens and global leaderboard rank by tokens.</desc>
-  <defs>
-    <linearGradient id="edge"><stop stop-color="#4a2c13"/><stop offset=".5" stop-color="#d4a84f"/><stop offset="1" stop-color="#4a2c13"/></linearGradient>
-    <radialGradient id="glow" cx=".9" cy=".45" r=".8"><stop stop-color="#38210d"/><stop offset="1" stop-color="#050301"/></radialGradient>
-  </defs>
-  <rect x="1" y="1" width="838" height="170" rx="9" fill="url(#glow)" stroke="url(#edge)"/>
-  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
-    <g fill="#d4a84f" font-size="18" letter-spacing="2">
-      <text x="28" y="35" font-weight="bold">TOKSCALE</text>
-      <text x="163" y="35" fill="#cdb08a">/ AI CODING USAGE</text>
-    </g>
-    <path d="M28 52H812 M448 70V145" stroke="#76532b" opacity=".75"/>
-    <g fill="#e0bc80" font-size="17">
-      <text x="28" y="82">All-time usage</text>
-      <text x="474" y="82">Global rank by tokens</text>
-    </g>
-    <g fill="#fff0c8" font-weight="bold" font-size="46">
-      <text x="28" y="137"><tspan id="tokens">135.4B</tspan><tspan font-size="25" fill="#dfb363"> tokens</tspan></text>
-      <text x="474" y="137" id="rank">#262</text>
-    </g>
-    <g fill="#a66326" font-size="15" opacity=".52" text-anchor="end" aria-hidden="true">
-      <text x="810" y="91">. : + * #</text>
-      <text x="810" y="111">. : + * # % @</text>
-      <text x="810" y="131">. : + * # %</text>
-      <text x="810" y="151">. : + *</text>
-    </g>
+  <rect width="338" height="50" fill="#050301"/>
+  <g font-family="monospace" font-size="13" xml:space="preserve">
+    <text x="12" y="18" fill="#d4a84f">[ TOKSCALE / AI CODING ] :: .+*#</text>
+    <text x="12" y="37" fill="#f7d99c">&gt; <tspan id="tokens">135.4B</tspan> tokens | global rank <tspan id="rank">#262</tspan></text>
   </g>
 </svg>
