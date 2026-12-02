@@ -149,12 +149,12 @@ def render(P, OUT):
         return f'<text x="{x}" y="{y}" fill="{fill}"{st}{" class=\"b\"" if bold else ""}{extra}>{html.escape(s)}</text>'
     title = 'PRETTY FLY FOR AN AI GUY.'
     tag = 'zero-to-one builder'
-    title_size, tag_size = 32, 19
+    title_size, tag_size = 27, 19
     # DejaVu Sans Mono uses a 0.602em advance.
     title_width = math.ceil(len(title) * title_size * .602)
     tag_width = math.ceil(len(tag) * tag_size * .602)
     baseline = TR * CH + 15
-    o.append(f'<rect x="{L0*CW - 10}" y="{baseline - 33}" width="{title_width + 20}" height="42" rx="6" fill="{P["panel"]}" fill-opacity=".94"/>')
+    o.append(f'<rect x="{L0*CW - 10}" y="{baseline - 28}" width="{title_width + 20}" height="37" rx="6" fill="{P["panel"]}" fill-opacity=".94"/>')
     o.append(f'<rect x="{L1*CW - tag_width - 10}" y="{baseline - 21}" width="{tag_width + 20}" height="29" rx="6" fill="{P["panel"]}" fill-opacity=".92"/>')
     o.append(T(L0*CW, baseline, title, P['title'], True, title_size))
     o.append(T(L1*CW - tag_width, baseline, tag, P['tag'], True, tag_size))
@@ -201,8 +201,8 @@ def render(P, OUT):
     footer_y = 34 * CH
     usage = f"{metrics['tokens']} tokens | {metrics['rank']} global rank by tokens"
     o.append(T(L0 * CW, footer_y - 13, '═' * (L1 - L0), P['rule']))
-    o.append(T(L0 * CW, footer_y + 14, 'TOKSCALE / AI CODING USAGE', P['title'], True, 16))
-    o.append(T(L0 * CW, footer_y + 40, usage, P['tag'], False, 15))
+    o.append(T(L0 * CW, footer_y + 14, 'TOKSCALE / AI CODING USAGE', P['title'], True, 19))
+    o.append(T(L0 * CW, footer_y + 40, usage, P['tag'], False, 18))
     o.append('</g></svg>')
     open(OUT, 'w').write('\n'.join(o))
     print(OUT, W, H, weeks, 'weeks', total, os.path.getsize(OUT), 'bytes')
