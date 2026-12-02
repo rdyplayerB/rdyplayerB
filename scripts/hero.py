@@ -168,9 +168,9 @@ def render(P, OUT):
     LV = P['lv']
     BX, BY = L0*CW, G_BOX
     BW, BH = (L1 - L0)*CW, 214
-    _tw = int(len(f'{total} contributions in the last year') * 11) + 24
+    _tw = int(len(f'{total} contributions in the last year') * 8.6) + 24
     o.append(f'<rect x="{BX - 10}" y="{BY - 34}" width="{_tw}" height="30" rx="6" fill="{P["panel"]}" fill-opacity=".92"/>')
-    o.append(S(BX, BY - 13, f'{total} contributions in the last year', P['title'], 22, weight='600'))
+    o.append(S(BX, BY - 13, f'{total} contributions in the last year', P['title'], 17, weight='600'))
     o.append(f'<rect x="{BX}" y="{BY}" width="{BW}" height="{BH}" rx="6" fill="{P["panel"]}" fill-opacity=".9" stroke="{P["stroke"]}" stroke-width="1"/>')
     GX = BX + 46; GT = BY + 40
     last = -9
