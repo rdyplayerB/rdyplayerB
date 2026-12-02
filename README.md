@@ -12,8 +12,6 @@ Artist behind <a href="https://opensea.io/collection/qft-quantum-echoes">Quantum
 <a href="https://flyaiguy.com">flyAIguy.com</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://x.com/rdyplayerB">X</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.linkedin.com/in/brentoshiro">LinkedIn</a>
 </p>
 
-
 <p align="center">
-  <a href="https://tokscale.ai/u/rdyplayerB"><img src="https://tokscale.ai/api/badge/rdyplayerB/svg?metric=tokens&amp;compact=1&amp;style=flat-square&amp;label=AI%20coding%20tokens&amp;color=d4a84f" alt="AI coding tokens on Tokscale"></a>
-  <a href="https://tokscale.ai/u/rdyplayerB"><img src="https://tokscale.ai/api/badge/rdyplayerB/svg?metric=rank&amp;sort=tokens&amp;style=flat-square&amp;label=Global%20rank&amp;color=d4a84f" alt="Global Tokscale rank by tokens"></a>
+  <a href="https://tokscale.ai/u/rdyplayerB"><img src="assets/tokscale.svg" width="100%" alt="Tokscale AI coding usage: all-time tokens and global rank by tokens"></a>
 </p>
