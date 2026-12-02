@@ -4,6 +4,8 @@ Stdlib only, so the hourly GitHub Action can run it.
 Usage: python hero.py <username> <out.svg>   (LEVELS_FILE + TOTAL env for offline testing)"""
 import datetime as dt, html, json, math, os, re, sys, urllib.request
 from html.parser import HTMLParser
+from pathlib import Path
+from xml.etree import ElementTree
 
 USER, OUT = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -12,6 +14,8 @@ def data(name):
         if os.path.exists(p): return json.load(open(p))
     raise FileNotFoundError(name)
 M = data('marble.json'); FONTS = data('fonts.json'); GLOW = data('glow.json')['b64']
+tokscale = ElementTree.parse(Path(HERE).parent / 'assets' / 'tokscale.svg')
+metrics = {node.get('id'): node.text for node in tokscale.iter() if node.get('id') in {'tokens', 'rank'}}
 
 # ---------- contributions ----------
 class P(HTMLParser):
@@ -42,7 +46,8 @@ weeks = ((end - start).days // 7) + 1
 
 # ---------- layout (character grid, 10 x 19 px cells) ----------
 COLS, CW, CH = 120, 10, 19
-ROWS = 34
+ORIGINAL_ROWS = 34
+ROWS = len(M['v'])
 W, H = COLS * CW, ROWS * CH
 TR = 16                      # tagline row
 G_BOX = 20 * CH + 6          # graph box top (title sits just above)
@@ -64,7 +69,10 @@ def dimk(r, c):
         dc = max(L0 - 2 - c, 0, c - (L1 + 1))
         t = max(0.0, 1 - dr / 1.6) * max(0.0, 1 - dc / 4)
         return 1 - (1 - k) * t
-    return min(band(TR, TR + 1, 0.12), band(18.8, 30.6, 0.15))
+    return min(band(TR, TR + 1, 0.12), band(18.8, 30.6, 0.15), band(33, 35, 0.12))
+
+def marble(r, c):
+    return M['v'][r][c] * dimk(r, c)
 
 def mix(a, b, t):
     a = [int(a[i:i+2], 16) for i in (1, 3, 5)]; b = [int(b[i:i+2], 16) for i in (1, 3, 5)]
@@ -109,7 +117,7 @@ def render(P, OUT):
     o.append('<g clip-path="url(#clip)">')
     o.append(f'<rect width="{W}" height="{H}" fill="{P["bg"]}"/>')
     if P.get('light'):   # glow image defined once; each wave group shows its own slice so the halo ripples with the glyphs
-        o.append(f'<defs><image id="gl" href="data:image/png;base64,{GLOW}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/></defs>')
+        o.append(f'<defs><image id="gl-original" href="data:image/png;base64,{GLOW}" width="{W}" height="{ORIGINAL_ROWS * CH}" preserveAspectRatio="none"/><g id="gl"><use href="#gl-original"/><use href="#gl-original" transform="translate(0 {2 * ORIGINAL_ROWS * CH}) scale(1 -1)"/></g></defs>')
 
     # marble glyphs, grouped by column and 4-row band so each group can ride the wave
     BAND = 4
@@ -117,14 +125,14 @@ def render(P, OUT):
         for b0 in range(0, ROWS, BAND):
             items = []
             for r in range(b0, min(ROWS, b0 + BAND)):
-                v = M['v'][r][c] * dimk(r, c)
+                v = marble(r, c)
                 gi = min(15, int(v * 16))
                 if gi == 0: continue
                 cls = min(NCLS - 1, int(max(v, 0.2) * NCLS))
                 items.append(f'<text x="{c*CW}" y="{r*CH+15}" class="c{cls}">{html.escape(GLYPHS[gi])}</text>')
             glow = ''
             if P.get('light'):
-                near = any(M['v'][rr][cc] * dimk(rr, cc) > 0.45
+                near = any(marble(rr, cc) > 0.45
                            for rr in range(max(0, b0 - 1), min(ROWS, b0 + BAND + 1))
                            for cc in range(max(0, c - 2), min(COLS, c + 3)))
                 if near:
@@ -184,6 +192,12 @@ def render(P, OUT):
     for i in range(5): o.append(sq(lx + 36 + i*(CELL+4), fy, i))
     o.append(S(lx + 36 + 5*(CELL+4) + 4, fy + 11, 'More', P['label2'], 13))
 
+    # The ASCII field and ripple run continuously behind the Tokscale footer.
+    footer_y = 34 * CH
+    usage = f"{metrics['tokens']} tokens | {metrics['rank']} global rank by tokens"
+    o.append(T(L0 * CW, footer_y - 13, '═' * (L1 - L0), P['rule']))
+    o.append(T(L0 * CW, footer_y + 14, 'TOKSCALE / AI CODING USAGE', P['title'], True, 20))
+    o.append(T(L0 * CW, footer_y + 40, usage, P['tag'], False, 18))
     o.append('</g></svg>')
     open(OUT, 'w').write('\n'.join(o))
     print(OUT, W, H, weeks, 'weeks', total, os.path.getsize(OUT), 'bytes')
