@@ -147,12 +147,17 @@ def render(P, OUT):
     def T(x, y, s, fill, bold=False, size=None, extra=''):
         st = f' style="font-size:{size}px"' if size else ''
         return f'<text x="{x}" y="{y}" fill="{fill}"{st}{" class=\"b\"" if bold else ""}{extra}>{html.escape(s)}</text>'
-    _t1 = 'PRETTY FLY FOR AN AI GUY.'
-    o.append(f'<rect x="{L0*CW - 10}" y="{TR*CH - 3}" width="{len(_t1)*CW + 20}" height="{CH + 6}" rx="6" fill="{P["panel"]}" fill-opacity=".92"/>')
-    o.append(f'<rect x="{L1*CW - len("zero-to-one builder")*CW - 10}" y="{TR*CH - 3}" width="{len("zero-to-one builder")*CW + 20}" height="{CH + 6}" rx="6" fill="{P["panel"]}" fill-opacity=".92"/>')
-    o.append(T(L0*CW, TR*CH+15, _t1, P['title'], True))
+    title = 'PRETTY FLY FOR AN AI GUY.'
     tag = 'zero-to-one builder'
-    o.append(T(L1*CW - len(tag)*CW, TR*CH+15, tag, P['tag'], True))
+    title_size, tag_size = 32, 19
+    # DejaVu Sans Mono uses a 0.602em advance.
+    title_width = math.ceil(len(title) * title_size * .602)
+    tag_width = math.ceil(len(tag) * tag_size * .602)
+    baseline = TR * CH + 15
+    o.append(f'<rect x="{L0*CW - 10}" y="{baseline - 33}" width="{title_width + 20}" height="42" rx="6" fill="{P["panel"]}" fill-opacity=".94"/>')
+    o.append(f'<rect x="{L1*CW - tag_width - 10}" y="{baseline - 21}" width="{tag_width + 20}" height="29" rx="6" fill="{P["panel"]}" fill-opacity=".92"/>')
+    o.append(T(L0*CW, baseline, title, P['title'], True, title_size))
+    o.append(T(L1*CW - tag_width, baseline, tag, P['tag'], True, tag_size))
     o.append(T(L0*CW, (TR+1)*CH+15, '═' * (L1 - L0), P['rule']))
 
     # ---- contribution graph, laid out like GitHub's own (title, bordered box, months, days, Less/More) ----
@@ -163,9 +168,9 @@ def render(P, OUT):
     LV = P['lv']
     BX, BY = L0*CW, G_BOX
     BW, BH = (L1 - L0)*CW, 214
-    _tw = int(len(f'{total} contributions in the last year') * 8.6) + 24
+    _tw = int(len(f'{total} contributions in the last year') * 11) + 24
     o.append(f'<rect x="{BX - 10}" y="{BY - 34}" width="{_tw}" height="30" rx="6" fill="{P["panel"]}" fill-opacity=".92"/>')
-    o.append(S(BX, BY - 13, f'{total} contributions in the last year', P['title'], 17, weight='600'))
+    o.append(S(BX, BY - 13, f'{total} contributions in the last year', P['title'], 22, weight='600'))
     o.append(f'<rect x="{BX}" y="{BY}" width="{BW}" height="{BH}" rx="6" fill="{P["panel"]}" fill-opacity=".9" stroke="{P["stroke"]}" stroke-width="1"/>')
     GX = BX + 46; GT = BY + 40
     last = -9
@@ -196,8 +201,8 @@ def render(P, OUT):
     footer_y = 34 * CH
     usage = f"{metrics['tokens']} tokens | {metrics['rank']} global rank by tokens"
     o.append(T(L0 * CW, footer_y - 13, '═' * (L1 - L0), P['rule']))
-    o.append(T(L0 * CW, footer_y + 14, 'TOKSCALE / AI CODING USAGE', P['title'], True, 20))
-    o.append(T(L0 * CW, footer_y + 40, usage, P['tag'], False, 18))
+    o.append(T(L0 * CW, footer_y + 14, 'TOKSCALE / AI CODING USAGE', P['title'], True, 16))
+    o.append(T(L0 * CW, footer_y + 40, usage, P['tag'], False, 15))
     o.append('</g></svg>')
     open(OUT, 'w').write('\n'.join(o))
     print(OUT, W, H, weeks, 'weeks', total, os.path.getsize(OUT), 'bytes')
